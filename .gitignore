@@ -5,6 +5,8 @@ __pycache__/
 
 # C extensions
 *.so
+*.dll
+*.pyd
 
 # Distribution / packaging
 .Python
@@ -28,8 +30,6 @@ share/python-wheels/
 MANIFEST
 
 # PyInstaller
-#  Usually these files are written by a python script from a template
-#  before PyInstaller builds the exe, so as to inject date/other infos into it.
 *.manifest
 *.spec
 
@@ -55,17 +55,17 @@ coverage.xml
 *.mo
 *.pot
 
-# Django stuff:
+# Django stuff
 *.log
 local_settings.py
 db.sqlite3
 db.sqlite3-journal
 
-# Flask stuff:
+# Flask stuff
 instance/
 .webassets-cache
 
-# Scrapy stuff:
+# Scrapy stuff
 .scrapy
 
 # Sphinx documentation
@@ -85,39 +85,36 @@ ipython_config.py
 .python-version
 
 # pipenv
-#   According to pypa/pipenv#598, it is recommended to include Pipfile.lock in version control.
-#   However, in case of collaboration, if having platform-specific dependencies or dependencies
-#   having no cross-platform support, pipenv may install dependencies that don't work, or not
-#   install all needed dependencies.
+# Pipfile.lock (decide case by case)
 #Pipfile.lock
 
-# PEP 582; used by e.g. github.com/David-OConnor/pyflow
+# PEP 582
 __pypackages__/
 
-# Celery stuff
+# Celery
 celerybeat-schedule
 celerybeat.pid
 
-# SageMath parsed files
+# SageMath
 *.sage.py
 
 # Environments
 .env
-.venv
+.venv/
 env/
 venv/
 ENV/
 env.bak/
 venv.bak/
 
-# Spyder project settings
+# IDEs and editors
+.idea/
+.vscode/
 .spyderproject
 .spyproject
-
-# Rope project settings
 .ropeproject
 
-# mkdocs documentation
+# mkdocs
 /site
 
 # mypy
@@ -125,11 +122,41 @@ venv.bak/
 .dmypy.json
 dmypy.json
 
-# Pyre type checker
+# Pyre
 .pyre/
 
-# bat
-*.bat
-.idea/
-
+# OS-specific
 .DS_Store
+Thumbs.db
+
+# Windows batch files
+*.bat
+
+# ---------------------------
+# Project-specific ignores
+# ---------------------------
+
+# Ignore raw video datasets
+hope1/data/raw/videos/
+
+# Ignore large media
+*.mp4
+*.avi
+*.mov
+*.mkv
+
+# Ignore model checkpoints & weights
+*.h5
+*.ckpt
+*.pb
+*.onnx
+*.tflite
+
+# Ignore numpy arrays (can be huge)
+*.npy
+*.npz
+
+# Ignore cache from ML runs
+logs/
+checkpoints/
+runs/

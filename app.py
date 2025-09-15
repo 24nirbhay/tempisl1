@@ -67,8 +67,7 @@ def main():
     )
 
     keypoint_classifier = KeyPointClassifier()
-
-    point_history_classifier = PointHistoryClassifier()
+    point_history_classifier = PointHistoryClassifier()  # Used only for caching, not for output
 
     # Read labels ###########################################################
     with open('model/keypoint_classifier/keypoint_classifier_label.csv',
@@ -157,6 +156,25 @@ def main():
                 finger_gesture_history.append(finger_gesture_id)
                 most_common_fg_id = Counter(
                     finger_gesture_history).most_common()
+
+                # Keypoint classification (ISL recognition)
+                if len(landmark_list) == 42:
+                    keypoint_id = keypoint_classifier(landmark_list)
+                    hand_sign_text = keypoint_classifier_labels[keypoint_id]
+                else:
+                    hand_sign_text = ""
+
+                # Point history classification (cache only, not affecting output)
+                # point_history_classifier(point_history)  # If you want to update cache, do it here
+
+                # Display only ISL sign
+                debug_image = draw_info_text(
+                    debug_image,
+                    brect,
+                    handedness,
+                    hand_sign_text,
+                    ""  # Do not display finger gesture text
+                )
 
                 # Drawing part
                 debug_image = draw_bounding_rect(use_brect, debug_image, brect)
@@ -279,20 +297,18 @@ def pre_process_point_history(image, point_history):
 
 
 def logging_csv(number, mode, landmark_list, point_history_list):
-    if mode == 0:
-        pass
-    if mode == 1 and (0 <= number <= 9):
-        csv_path = 'model/keypoint_classifier/keypoint.csv'
-        with open(csv_path, 'a', newline="") as f:
+    # Only log keypoints for ISL signs
+    if mode == 1:
+        with open('model/keypoint_classifier/keypoint.csv', 'a', newline='') as f:
             writer = csv.writer(f)
-            writer.writerow([number, *landmark_list])
-    if mode == 2 and (0 <= number <= 9):
-        csv_path = 'model/point_history_classifier/point_history.csv'
-        with open(csv_path, 'a', newline="") as f:
+            row = [number] + landmark_list
+            writer.writerow(row)
+    # Optionally, log point history for cache (not used in training)
+    if mode == 2 and point_history_list:
+        with open('model/point_history_classifier/point_history.csv', 'a', newline='') as f:
             writer = csv.writer(f)
-            writer.writerow([number, *point_history_list])
-    return
-
+            row = [number] + point_history_list
+            writer.writerow(row)
 
 def draw_landmarks(image, landmark_point):
     if len(landmark_point) > 0:
